@@ -1,0 +1,39 @@
+<html>
+    <head>
+
+    </head>
+    <body>
+        <h2>
+            To-do List app or smthhh
+        </h2>
+        <h3>Add your task to the do list here (or smth)</h3>
+        <form id="my-random-form">
+            <input type="text" id="my-random-input">
+            <button>Add (random)</button>
+        </form>
+        <h3> To-do List or smthhh</h3>
+        <ul id="my-random-item"></ul>
+        <script>
+            var myrandomform=document.getElementById("my-random-form")
+            var myrandominput=document.getElementById("my-random-input")
+            var myrandomitem=document.getElementById("my-random-item")
+            myrandomform.addEventListener("submit",
+                function(event){
+                    event.preventDefault()
+                    createitem(myrandominput.value)
+                })
+                function createitem(inputitems){
+                    var items=`<li>${inputitems}
+                       <button onclick="deleteElement(this)">Random Delete</button> </li> `
+                       myrandomitem.insertAdjacentHTML("beforeend",items)
+                       myrandominput.value=""
+                       myrandominput.focus()
+                }
+                function deleteElement(ElementToDelete){
+                    ElementToDelete.parentElement.remove()
+                }
+            
+
+        </script>
+    </body>
+</html>
